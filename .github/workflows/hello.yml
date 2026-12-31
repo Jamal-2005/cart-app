@@ -18,4 +18,4 @@ jobs:
       - name: Checkout my code
         uses: actions/checkout@v3
       - name: say-hello
-        run: echo 'Hello Jamal!'
+        run: echo 'Hello Jamal! this pipeline is triggered by ${{github.actor}}'
