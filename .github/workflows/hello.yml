@@ -25,8 +25,15 @@ jobs:
         run: echo 'Hello Jamal! this pipeline is triggered by ${{github.actor}}'
 
   create-file: 
-    needs: say-hello
+    needs: say-hello #it sets the order 
     runs-on: ubuntu-latest
     steps:
       - name: Create a file
         run: echo "this is a new file created by jamal" > newfile.txt
+  
+  upload-file:
+    needs: [say-hello, create-file]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upload file
+        run: echo "Uploading the file..."
